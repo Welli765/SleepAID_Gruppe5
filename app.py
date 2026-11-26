@@ -22,7 +22,7 @@ Det bruger vores app variabel, og at login vieweren bliver bruger vores form fra
 
 
 #login_manager.session_protection = "strong"
-#login_manager.session_protection = "basic"
+login_manager.session_protection = "basic"
 
 
 
@@ -58,8 +58,6 @@ def login():
         username = request.form["username"]
         password = request.form["password"]
         p = pam.pam()
-        print(p.code)
-        print(p.reason)
         if p.authenticate(username, password, service='login', print_failure_messages=True):
             login_user(User(username))
             return redirect(url_for("home"))
@@ -75,7 +73,6 @@ def data():
     if bruger.is_authenticated == True:
         return render_template("data.html")
     else:
-        flash("Mangler login.")
         return redirect(url_for("login"))
 
 
