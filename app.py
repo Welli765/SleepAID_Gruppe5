@@ -1,7 +1,7 @@
-from flask import Flask, render_template, url_for, request, redirect, flash
-import pam
-from flask_login import UserMixin, LoginManager, login_required, logout_user, login_user
-
+from flask import Flask, render_template, url_for, request, redirect, flash 
+import pam 
+import os #SVEND
+from flask_login import UserMixin, LoginManager, login_required, logout_user, login_user 
 
 
 
@@ -47,6 +47,9 @@ def home():
 
 
 
+
+
+
 @app.route("/login", methods=['POST', 'GET'])
 def login():
     if request.method == "GET":
@@ -82,7 +85,14 @@ def logout():
     logout_user()
     return redirect(url_for("home"))
 
+##SVEND
+@app.route("/api/data", methods=["POST"])
+def receive_data():
+	data= request.get_json()
+	print("Data modtaget", data)
+	return {"status": "received"}, 200
+##SVEND
 
 
 if __name__ == '__main__':
-    app.run(debug=True, port=5000,)
+    app.run(host="0.0.0.0", debug=False, port=5000,) # SVEND tilføjede host="0.0.0.0"
