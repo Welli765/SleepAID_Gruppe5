@@ -10,5 +10,41 @@
     <a href="{{url_for('login')}}">Login page</a><br>
     <a href="{{url_for('home')}}">Home</a><br>
     <a href="{{url_for('logout')}}">Logout</a><br>
+
+<table>   
+    <thead>
+        <tr>    
+            <th>ID</th>
+            <th>CO2_PPM</th>
+            <th>°C</th>
+            <th>VINDUE_STATUS </th>
+            <th>TID </th>
+        </tr>
+    </thead>
+
+<tbody>
+{% for row in data %}
+    <tr>
+        <td>{{ row[0] }}</td>
+        <td>{{ row[1] }}</td>
+        <td>{{ row[2] }}</td>
+        <td>{{ row[3] }}</td>
+        <td>{{ row[4] }}</td>
+    </tr>
+{% endfor %}
+
+
+
+
+</tbody>
+
+
+
+
+</table>  
+
 </body>
+
+
+
 </html>
