@@ -7,7 +7,7 @@ headers = {
 
 response = requests.get(url, headers=headers)
 
-print(response.status_code) # 201
+print(response.status_code)
 result_co2 = response.json()
 print(result_co2)
 
