@@ -78,7 +78,7 @@ fi
 
 echo "New database successfully promoted."
 
-# Remove old database only after successful promotion
+# fjern gammel database kun after successful promotion
 sudo -u postgres dropdb --if-exists --force "$OLD_DB"
 
 echo "Database successfully replaced."
